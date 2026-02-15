@@ -1,0 +1,127 @@
+==============================Agent Training Setting==============================
+Episode Num: 30000
+Memory Cap: 1024
+Batch Size: 64
+------------------------------
+Noise Max: 1.02
+Noise Min: 0.98
+------------------------------
+Loss Function: SmoothL1Loss
+Optimizer: Adam
+Learning Rate: 0.01
+Dynamic Learning Rate: True
+Min Learning Rate: 1e-05
+Patience: 500
+Damp Factor: 0.1
+Cold Down: 500
+------------------------------
+Discount Factor: 0.9
+TAU: 0.01
+------------------------------
+Initial Greedy Coefficient: 0.9
+Min Greedy Coefficient: 0.1
+Greedy Coefficient Decay Factor: 0.1
+------------------------------
+Entropy Coefficient: 0.2
+Entropy Coefficient Max: 1
+Entropy Coefficient Min: 0
+Entropy Coefficient Learning Rate: 0.001
+------------------------------
+Action Log Std Max: 2
+Action Log Std Min: -20
+------------------------------
+Learning from Demonstration: False
+------------------------------
+Linear Layer Norm: LayerNorm
+GNN Layer Norm: GraphNorm
+Use Residual Structure: False
+------------------------------
+Power Flow Diverge Reward: 30000
+Power Imbalance Reward: 12000
+Load Cut Reward: 0
+RES Cut Reward: 950
+Cost Reward: 30
+Thermal On Reward: 20
+Branch Power Flow Overlimit Reward: 8000
+Frequency Min Overlimit Reward: 9000
+------------------------------
+Random Seed: 1759191489
+Device: cuda
+------------------------------
+==================================================Agent Network Setting==================================================
+QNet(
+  (disturbance_embedder): Linear:1->64
+  (time_embedder): Embedding(26, 64)
+  (graph_embedder): ModuleList(
+    (0): GraphConv:N¡Á6->N¡Á512
+    (1-2): 2 x GraphConv:N¡Á512->N¡Á512
+  )
+  (graph_pool): GraphPool: N¡Á512->1¡Á512
+  (mlp): ModuleList(
+    (0): Linear:640->538
+    (1): Linear:538->437
+    (2): Linear:437->336
+    (3): Linear:336->234
+    (4): Linear:234->133
+    (5): Linear:133->32
+  )
+)
+------------------------------
+Actor(
+  (disturbance_embedder): Linear:1->64
+  (time_embedder): Embedding(25, 64)
+  (graph_embedder): ModuleList(
+    (0): GraphConv:N¡Á6->N¡Á512
+    (1-2): 2 x GraphConv:N¡Á512->N¡Á512
+  )
+  (graph_pool): GraphPool: N¡Á512->1¡Á512
+  (mean_mlp): ModuleList(
+    (0): Linear:656->551
+    (1): Linear:551->447
+    (2): Linear:447->342
+    (3): Linear:342->238
+    (4): Linear:238->133
+    (5): Linear:133->29
+  )
+  (log_std_mlp): ModuleList(
+    (0): Linear:656->551
+    (1): Linear:551->447
+    (2): Linear:447->342
+    (3): Linear:342->238
+    (4): Linear:238->133
+    (5): Linear:133->29
+  )
+)
+------------------------------
+Critic(
+  (disturbance_embedder_1): Linear:1->64
+  (disturbance_embedder_2): Linear:1->64
+  (time_embedder_1): Embedding(25, 64)
+  (time_embedder_2): Embedding(25, 64)
+  (graph_embedder_1): ModuleList(
+    (0): GraphConv:N¡Á6->N¡Á512
+    (1-2): 2 x GraphConv:N¡Á512->N¡Á512
+  )
+  (graph_embedder_2): ModuleList(
+    (0): GraphConv:N¡Á6->N¡Á512
+    (1-2): 2 x GraphConv:N¡Á512->N¡Á512
+  )
+  (graph_pool_1): GraphPool: N¡Á512->1¡Á512
+  (graph_pool_2): GraphPool: N¡Á512->1¡Á512
+  (mlp_1): ModuleList(
+    (0): Linear:685->571
+    (1): Linear:571->457
+    (2): Linear:457->343
+    (3): Linear:343->229
+    (4): Linear:229->115
+    (5): Linear:115->1
+  )
+  (mlp_2): ModuleList(
+    (0): Linear:685->571
+    (1): Linear:571->457
+    (2): Linear:457->343
+    (3): Linear:343->229
+    (4): Linear:229->115
+    (5): Linear:115->1
+  )
+)

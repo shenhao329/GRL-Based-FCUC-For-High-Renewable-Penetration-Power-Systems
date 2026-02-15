@@ -1,0 +1,44 @@
+==============================Frequency Network Training Setting==============================
+Epoch Num : 500
+Batch Size : 512
+Random Batch : True
+------------------------------
+Loss Function: SmoothL1Loss
+Optimizer: Adam
+Learning Rate: 0.01
+Dynamic Learning Rate: CosineAnnealingWarmRestarts
+T0: 10
+T Mult: 2
+Min Learning Rate: 1e-05
+------------------------------
+------------------------------
+Grad Clip: True
+Max Norm: 5
+Norm Type: 2
+------------------------------
+Dropout: 0
+L1 Norm: 0
+L2 Norm0
+------------------------------
+Activation Function: RReLU
+------------------------------
+Linear Layer Norm: LayerNorm
+GNN Layer Norm: GraphNorm
+Use Residual Structure: False
+------------------------------
+Random Seed: 1767516072
+Device: cuda
+------------------------------
+==============================Frequency Network Setting==============================
+Network(
+  (disturbance_embedder): Linear:1->16
+  (graph_embedder): ModuleList(
+    (0): GraphConv:N¡Á2->N¡Á64
+    (1): GraphConv:N¡Á64->N¡Á64
+  )
+  (graph_pool): GraphPool: N¡Á64->1¡Á64
+  (mlp): ModuleList(
+    (0-2): 3 x Linear:80->80
+    (3): Linear:80->1
+  )
+)
